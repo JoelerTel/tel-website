@@ -8,6 +8,7 @@
  
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
  
  <style>
  :root {
@@ -556,7 +557,7 @@
  
  // Initialize EmailJS
  (function() {
- emailjs.init("B2gzFCQAygT0ycovs");
+ emailjs.init({ publicKey: "B2gzFCQAygT0ycovs" });
  })();
  
  // Wait for DOM to be loaded
@@ -600,13 +601,20 @@
  
  console.log("Form data:", formData);
  
+ // Save to Firestore (source of truth)
  try {
- // Save to Firebase
  console.log("Saving to Firebase...");
  await db.collection('serviceRequests').add(formData);
  console.log("Saved to Firebase");
- 
- // Send email
+ } catch (error) {
+ console.error("Firestore error:", error);
+ document.getElementById('formError').classList.remove('hidden');
+ submitButton.innerText = originalButtonText;
+ submitButton.disabled = false;
+ return;
+ }
+ // Send email notification (non-fatal — Firestore already saved the lead)
+ try {
  console.log("Sending email...");
  const emailResult = await emailjs.send(
  "service_9zqg7ph",
@@ -621,26 +629,21 @@
  project_details: formData.project_details
  }
  );
- 
  console.log("Email sent:", emailResult);
+ } catch (emailErr) {
+ console.error('EmailJS failed (non-fatal):', emailErr);
+ }
+ // Show success and track conversion
  document.getElementById('formSuccess').classList.remove('hidden');
  form.reset();
- 
- // Track conversion in Google Analytics if available
  if (typeof gtag === 'function') {
  gtag('event', 'form_submission', {
  'event_category': 'Contact',
  'event_label': formData.service
  });
  }
- 
- } catch (error) {
- console.error("Error:", error);
- document.getElementById('formError').classList.remove('hidden');
- } finally {
  submitButton.innerText = originalButtonText;
  submitButton.disabled = false;
- }
  });
  }
  
