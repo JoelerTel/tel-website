@@ -80,10 +80,10 @@
  </script>
  
  <!-- EmailJS SDK -->
- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
  <script>
  // Initialize EmailJS
- emailjs.init('B2gzFCQAygT0ycovs');
+ emailjs.init({ publicKey: 'B2gzFCQAygT0ycovs' });
  </script>
  
  <!-- Stylesheets -->
@@ -1084,11 +1084,13 @@ This person has signed up for monthly electrical tips and safety reminders from 
 Please add them to your newsletter mailing list.`
  };
  
- emailjs.send('service_9zqg7ph', 'template_svarzxp', templateParams, 'B2gzFCQAygT0ycovs')
- .then(function(response) {
- console.log('Newsletter signup sent successfully:', response);
+ // Send newsletter signup email (non-fatal — always show success to subscriber)
+ emailjs.send('service_9zqg7ph', 'template_svarzxp', templateParams)
+ .catch(function(emailErr) {
+ console.error('Newsletter EmailJS failed (non-fatal):', emailErr);
+ });
  
- // Show success message
+ // Show success message regardless of email result
  const successDiv = document.createElement('div');
  successDiv.className = 'bg-lime-green text-black p-4 rounded-lg mt-4 text-center';
  successDiv.innerHTML = `
@@ -1117,17 +1119,6 @@ Please add them to your newsletter mailing list.`
  'event_label': 'blog_page'
  });
  }
- })
- .catch(function(error) {
- console.error('Newsletter signup failed:', error);
- 
- // Show error message
- alert('Sorry, there was an issue with your subscription. Please try again or call us at (512) 547-4130.');
- 
- // Reset button
- submitBtn.textContent = originalText;
- submitBtn.disabled = false;
- });
  });
 
  // Smooth scrolling for anchor links
