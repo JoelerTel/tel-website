@@ -8,6 +8,7 @@
  
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
  
  <style>
  :root {
@@ -287,7 +288,7 @@
  firebase.initializeApp(firebaseConfig);
  const db = firebase.firestore();
  // Initialize EmailJS
- emailjs.init("B2gzFCQAygT0ycovs");
+ emailjs.init({ publicKey: "B2gzFCQAygT0ycovs" });
  // Form submission handler
  /* Populate hidden UTM/gclid fields from URL params */
  (function () {
@@ -329,12 +330,18 @@
  utm_medium: document.getElementById('_utm_medium')?.value || '',
  utm_campaign: document.getElementById('_utm_campaign')?.value || ''
  };
- // Update EmailJS send portion
+ // Save to Firestore (source of truth)
  try {
- // Save to Firebase
  await db.collection('serviceRequests').add(formData);
- 
- // Send email with correct template ID
+ } catch (error) {
+ console.error("Firestore error:", error);
+ alert("Sorry, there was an error submitting your request. Please call us directly.");
+ submitButton.innerText = originalButtonText;
+ submitButton.disabled = false;
+ return;
+ }
+ // Send email notification (non-fatal — Firestore already saved the lead)
+ try {
  await emailjs.send("service_9zqg7ph", "template_svarzxp", {
  first_name: formData.first_name,
  last_name: formData.last_name,
@@ -348,19 +355,12 @@
  project_details: formData.project_details,
  contact_preference: formData.contact_preference
  });
- 
+ } catch (emailErr) {
+ console.error('EmailJS failed (non-fatal):', emailErr);
+ }
  /* Redirect to thank-you page — generate_lead fires there */
  var serviceType = formData.service_type || 'unknown';
  window.location.href = '/pages/thank-you.html?service=' + encodeURIComponent(serviceType);
- } 
- catch (error) {
- console.error("Error:", error);
- alert("Sorry, there was an error submitting your request. Please call us directly.");
- } 
- finally {
- submitButton.innerText = originalButtonText;
- submitButton.disabled = false;
- }
  });
  // Mobile menu functionality
  const menuButton = document.getElementById('menuButton');
