@@ -14,7 +14,7 @@
  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
- <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
  <script src="/assets/js/tracking.js" defer></script>
  <style>
  :root { --lime-green: #BFC921; }
@@ -336,7 +336,7 @@
  };
  firebase.initializeApp(firebaseConfig);
  const db = firebase.firestore();
- emailjs.init("B2gzFCQAygT0ycovs");
+ emailjs.init({ publicKey: "B2gzFCQAygT0ycovs" });
 
  document.getElementById('repairForm').addEventListener('submit', async function (e) {
  e.preventDefault();
@@ -358,16 +358,22 @@
  };
  try {
  await db.collection('serviceRequests').add(formData);
+ } catch (err) {
+ console.error(err);
+ alert('Sorry, there was an error. Please call (512) 547-4130.');
+ btn.innerText = orig; btn.disabled = false;
+ return;
+ }
+ try {
  await emailjs.send("service_9zqg7ph", "template_svarzxp", {
  first_name: formData.first_name, last_name: formData.last_name,
  phone: formData.phone, email: formData.email,
  service_type: formData.service_type, project_details: formData.project_details
  });
+ } catch (emailErr) {
+ console.error('EmailJS failed (non-fatal):', emailErr);
+ }
  window.location.href = '/pages/thank-you.html?service=repair';
- } catch (err) {
- console.error(err);
- alert('Sorry, there was an error. Please call (512) 547-4130.');
- btn.innerText = orig; btn.disabled = false;
  }
  });
  </script>
