@@ -827,5 +827,54 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/austin-restaurant-electrical-requirements.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/home-electrical/home-electrical.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/seasonal/seasonal.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/commercial/commercial.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/diy-vs-professional.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/modern-solutions/modern-solutions.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/categories/austin-specific.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
 
