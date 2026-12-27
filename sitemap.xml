@@ -31,7 +31,7 @@
 
   <url>
     <loc>https://www.texaselectricandlight.com/pages/blog/index.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -816,6 +816,13 @@
   <url>
     <loc>https://www.texaselectricandlight.com/pages/blog/space-heater-electrical-safety-austin.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.texaselectricandlight.com/pages/blog/electrical-upgrades-to-plan-austin-2027.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
